@@ -1,9 +1,7 @@
 <?php
 date_default_timezone_set('Asia/Jakarta');
 
-// ================= TRAITS =================
 
-// Praktikum langkah 6-8
 trait MencatatAktivitas {
     private array $riwayatAktivitas = [];
 
@@ -28,7 +26,6 @@ trait MencatatAktivitas {
     }
 }
 
-// Tugas pengembangan 5.3
 trait MencatatWaktu {
     private string $waktuDibuat = '-';
     private string $waktuDiperbarui = '-';
@@ -38,20 +35,17 @@ trait MencatatWaktu {
     public function dibuatPada(): string { return $this->waktuDibuat; }
     public function diperbaruiPada(): string { return $this->waktuDiperbarui; }
 
-    // Sengaja bernama sama dengan method di MencatatAktivitas (latihan konflik)
     public function ringkasan(): string {
         return 'Diperbarui: ' . $this->waktuDiperbarui;
     }
 }
 
-// Latihan 15
 trait MemilikiKode {
     public function buatKodeKoleksi(string $awalan, int $nomor): string {
         return sprintf('%s-%03d', $awalan, $nomor);
     }
 }
 
-// ================= INTERFACE & CLASS =================
 
 interface DapatDipinjam {
     public function pinjam(string $username): bool;
@@ -64,12 +58,11 @@ abstract class KoleksiPerpustakaan {
 
     public function __construct(protected int $id, protected string $judul, protected int $tahun) {}
 
-    // Disediakan oleh Trait di class turunan
-    abstract public function catatAktivitas(string $aktivitas): void;
+        abstract public function catatAktivitas(string $aktivitas): void;
     abstract public function tandaiDiperbarui(): void;
 
     abstract public function jenis(): string;
-    abstract public function keterangan(): string;   // penulis (Buku) / edisi (Majalah)
+    abstract public function keterangan(): string;   
 
     public function getId(): int { return $this->id; }
     public function getKode(): string { return $this->kode; }
@@ -100,7 +93,6 @@ class Buku extends KoleksiPerpustakaan implements DapatDipinjam {
     private string $penulis = '';
     private ?string $peminjam = null;
 
-    // Milik class, bukan milik tiap objek
     public static int $jumlahDibuat = 0;
 
     public static function getJumlahDibuat(): int { return self::$jumlahDibuat; }
@@ -183,7 +175,6 @@ class Majalah extends KoleksiPerpustakaan {
     }
 }
 
-// ================= PENYIMPANAN =================
 
 class Storage {
     const HEAD = "<?php exit; ?>\n";
@@ -300,7 +291,6 @@ class Auth {
     }
 }
 
-// ================= PROSES =================
 
 session_name('perpustakaan');
 session_start();
@@ -376,7 +366,6 @@ if (!$me) {
     $dipinjam = count(array_filter($data, fn($k) => $k instanceof DapatDipinjam && $k->sedangDipinjam()));
 }
 
-// Skenario pengujian materi pertemuan 10 bagian 4.4 (objek uji tidak disimpan ke file)
 function ujiStatic(): array {
     $tampil = fn($v) => var_export($v, true);
 
@@ -384,12 +373,12 @@ function ujiStatic(): array {
     $kosong = Buku::judulValid(' ');
 
     $semula = Buku::$jumlahDibuat;
-    Buku::$jumlahDibuat = 0;                 // mulai dari nol khusus untuk pengujian
+    Buku::$jumlahDibuat = 0;                 
     $a = new Buku(901, 'Uji A', 2020, 'Penulis A');
     $b = new Buku(902, 'Uji B', 2021, 'Penulis B');
     $lewatMethod = Buku::getJumlahDibuat();
     $lewatProperty = Buku::$jumlahDibuat;
-    Buku::$jumlahDibuat = $semula;           // kembalikan nilai semula
+    Buku::$jumlahDibuat = $semula;          
 
     $a->pinjam('penguji');
 
@@ -567,7 +556,7 @@ td.kolom-catatan {
 
 .catatan-bawah { color: #9791aa; font-size: 13px; text-align: center; padding-bottom: 10px; }
 
-/* Halaman login / daftar */
+
 .login-page {
     min-height: 100vh;
     display: flex;
@@ -593,7 +582,6 @@ td.kolom-catatan {
 .ganti a:hover { text-decoration: underline; }
 .demo { margin: 10px 0 0; font-size: 12px; color: #9791aa; }
 
-/* Dashboard admin */
 .admin-hero {
     position: relative;
     overflow: hidden;
